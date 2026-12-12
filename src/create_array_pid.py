@@ -6,6 +6,12 @@
 #   Email: cpedrigal@scu.edu
 #   Version: v0.0.1
 #   Date: 4/27/2024
+"""Start 2**n processes with ``multiprocessing`` and have each print its PID.
+
+Usage::
+
+    python3 create_array_pid.py -n 3   # starts 8 processes
+"""
 
 import argparse
 import multiprocessing as mp
@@ -14,6 +20,7 @@ import time
 
 # User Input processes flags
 def parse_args():
+    """Parse ``-n/--number``, the power of two of processes to start."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--number", "-n", type=int, required=True, help="A flag")
     args = parser.parse_args()
@@ -26,10 +33,12 @@ def parse_args():
 
 # Simple Exponential Function
 def twoExponential(n: int) -> int:
+    """Return 2 to the power ``n``."""
     return 2**n
 
 # Print PID function
 def print_pid(ind: int) -> None:
+    """Child task: print this process's index and PID."""
     print(f"I am process {ind} with PID {os.getpid()}")
 
 if __name__ == "__main__":

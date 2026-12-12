@@ -1,7 +1,17 @@
+// create_array_pid.cpp
+//
+// Fork 5 child processes. Each child prints its number and PID and exits;
+// the parent waits for all of them, then reports that they finished.
+//
+// Build: c++ -o create_array_pid create_array_pid.cpp
+//
+// Author: Christian Pedrigal
+
 #include <iostream>
 #include <unistd.h> // For fork() and getpid()
 #include <sys/types.h> // For pid_t type
 
+// Create the children, then reap them.
 int main() {
     const int num_processes = 5; // Number of processes to create
     

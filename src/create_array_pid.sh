@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 #
 #   Prints out 2^n processes with associative PID
+#
+#   Starts 2^n short background `sleep` processes one per second, printing
+#   each one's index and PID, then sends it SIGQUIT.
 # 
 #   Author: Christian Pedrigal
 #   Email: cpedrigal@scu.edu
