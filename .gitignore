@@ -1,0 +1,7 @@
+# Build output
+build/
+src/create_array_pid
+
+# OS / editor
+.DS_Store
+.vscode/
